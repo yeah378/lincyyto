@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#dcebd1">
+<title>Lincyyyyyyy's Little Worlds</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@500;600;700;800;900&family=Paytone+One&display=swap');
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;display:grid;place-items:center;background:#dcebd1;color:#294a35;font-family:Nunito,sans-serif;transition:background .5s}
+#app{width:min(920px,100%);min-height:700px;background:#fbfaef;border:3px solid #294a35;border-radius:28px;box-shadow:0 13px 0 #294a3530,0 24px 60px #233b2c20;overflow:hidden;position:relative;transition:background .5s,color .5s}
+.top,.bottom{display:flex;justify-content:space-between;align-items:center;padding:15px 22px;font:11px 'DM Mono';letter-spacing:1px}.top{border-bottom:2px dashed #294a3540}.bottom{border-top:2px dashed #294a3540}
+main{padding:clamp(20px,5vw,48px);min-height:600px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.kicker{font:11px 'DM Mono';letter-spacing:2px;text-transform:uppercase;opacity:.7}
+h1{font:clamp(35px,7vw,66px)/.98 'Paytone One';letter-spacing:-1.4px;margin:12px 0 14px;max-width:720px}
+p{font-size:16px;line-height:1.7;max-width:650px;margin:0 0 17px}
+.scene{height:245px;max-width:690px;border:2px solid currentColor;border-radius:24px;margin:6px 0 20px;display:grid;place-items:center;overflow:hidden;position:relative;background:var(--scene);box-shadow:0 8px 0 #24372b18}
+.scene svg{width:100%;height:100%;display:block}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{border:2px solid var(--ink);border-radius:14px;padding:13px 18px;background:var(--ink);color:white;font:900 14px Nunito;cursor:pointer;box-shadow:0 5px 0 #1d2b2630;transition:.15s}
+button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px);box-shadow:none}button.secondary{background:transparent;color:var(--ink)}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;max-width:690px;margin:5px 0}
+.choice{background:#ffffff80;color:var(--ink);text-align:left;min-height:62px}.choice.selected{background:var(--ink);color:white}
+.note{padding:20px 22px;border:2px dashed var(--ink);border-radius:18px;background:#ffffff8c;max-width:690px;font-size:16px;line-height:1.75}
+.note strong{font:22px 'Paytone One';display:block;margin-bottom:8px}
+#feedback{font-weight:900;min-height:25px;margin-top:8px}
+.progress{display:flex;gap:5px}.dot{width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%}.dot.done{background:currentColor}
+@media(max-width:560px){body{padding:8px}#app{min-height:720px;border-radius:22px}main{min-height:620px;padding:23px 18px}.scene{height:190px}p{font-size:15px}.top,.bottom{padding:13px 15px}}
+</style></head>
+<body><div id="app">
+<div class="top"><span>✳ LINCYYYYYYY'S LITTLE WORLDS</span><span id="counter">01 / 20</span></div>
+<main id="screen"></main>
+<div class="bottom"><span id="world">WORLD 01 · NATURE</span><span>MADE WITH A LITTLE EXTRA CARE ♡</span></div>
+</div>
+<script>
+const art={
+forest:`<svg viewBox="0 0 700 245" xmlns="http://www.w3.org/2000/svg"><path d="M0 180 Q130 130 240 180T470 170T700 175V245H0Z" fill="#a9c58d"/><circle cx="560" cy="48" r="26" fill="#f4d987"/><path d="M0 155L80 45l82 110M110 160L210 20l100 140M430 165L535 35l100 130" fill="#70966a" stroke="#294a35" stroke-width="5" stroke-linejoin="round"/><path d="M70 245V125m135 120V112m330 133V118" stroke="#76563c" stroke-width="20"/><g fill="#f6e7a7" stroke="#294a35" stroke-width="3"><circle cx="125" cy="192" r="8"/><circle cx="154" cy="210" r="6"/><circle cx="590" cy="195" r="8"/></g><g transform="translate(320 105)"><ellipse cx="0" cy="58" rx="52" ry="38" fill="#d9e6a6" stroke="#294a35" stroke-width="5"/><circle cx="-22" cy="25" r="28" fill="#d9e6a6" stroke="#294a35" stroke-width="5"/><circle cx="-31" cy="22" r="4"/><circle cx="-12" cy="22" r="4"/><path d="M-25 36q8 8 16 0" fill="none" stroke="#294a35" stroke-width="3" stroke-linecap="round"/><path d="M-40 1l-9-17 23 8M-4 0l14-16 5 24" fill="#d9e6a6" stroke="#294a35" stroke-width="4"/><path d="M-27 82v13m24-13v13" stroke="#294a35" stroke-width="6" stroke-linecap="round"/></g><path d="M480 70q-12-16 0-26 12 10 0 26m24 16q-12-16 0-26 12 10 0 26" fill="#fff3c4" stroke="#294a35" stroke-width="2"/></svg>`,
+skate:`<svg viewBox="0 0 700 245" xmlns="http://www.w3.org/2000/svg"><path d="M0 190H700V245H0Z" fill="#c9956b"/><path d="M0 190L160 105l130 85M420 190l105-65 175 65" fill="#e8c9a7" stroke="#47372d" stroke-width="5"/><path d="M70 190v-45h100v45M510 190v-70h90v70" fill="none" stroke="#47372d" stroke-width="5"/><g transform="translate(330 105) rotate(-10)"><rect x="-105" y="52" width="210" height="18" rx="9" fill="#d46f4f" stroke="#47372d" stroke-width="5"/><circle cx="-68" cy="80" r="13" fill="#47372d"/><circle cx="68" cy="80" r="13" fill="#47372d"/><circle cx="-68" cy="80" r="5" fill="#e9dfd2"/><circle cx="68" cy="80" r="5" fill="#e9dfd2"/><g fill="#f8dfaa" stroke="#47372d" stroke-width="4"><circle cx="-15" cy="10" r="31"/><circle cx="18" cy="10" r="31"/></g><path d="M-30 0q15-16 30 0m-12 20q12 12 24 0" fill="none" stroke="#47372d" stroke-width="4" stroke-linecap="round"/></g><path d="M85 65l10 20 22 3-17 14 4 22-19-11-20 11 5-22-17-14 23-3Z" fill="#f0c76e" stroke="#47372d" stroke-width="4"/><path d="M570 48q35-30 65 0" fill="none" stroke="#47372d" stroke-width="5" stroke-linecap="round"/><circle cx="600" cy="55" r="19" fill="#f0c76e" stroke="#47372d" stroke-width="4"/></svg>`,
+robot:`<svg viewBox="0 0 700 245" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="700" height="245" fill="#c5e3df"/><path d="M0 205H700" stroke="#25474a" stroke-width="5"/><g stroke="#25474a" stroke-width="5" stroke-linejoin="round"><rect x="250" y="53" width="200" height="142" rx="25" fill="#eaf7ef"/><rect x="278" y="80" width="144" height="65" rx="14" fill="#79b8b2"/><circle cx="318" cy="110" r="10" fill="#25474a"/><circle cx="382" cy="110" r="10" fill="#25474a"/><path d="M326 128q24 20 48 0" fill="none" stroke-linecap="round"/><path d="M350 53V28m-10 0h20" stroke-linecap="round"/><path d="M250 100h-35v60h35m200-60h35v60h-35" fill="#8ec5be"/><path d="M300 195v24m100-24v24" stroke-linecap="round"/></g><g fill="#f2c66d" stroke="#25474a" stroke-width="4"><circle cx="120" cy="70" r="24"/><path d="M120 35v-15m0 100v15m-35-65H70m100 0h-15m-60-25L85 34m70 70-10-10m0-60 10-10m-70 70-10 10" /></g><rect x="500" y="40" width="105" height="85" rx="12" fill="#eaf7ef" stroke="#25474a" stroke-width="4"/><path d="M520 65h65m-65 20h45m-45 20h55" stroke="#4c9290" stroke-width="6" stroke-linecap="round"/></svg>`,
+music:`<svg viewBox="0 0 700 245" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="245" fill="#e8dff0"/><path d="M0 195q170-30 350 0t350 0v50H0Z" fill="#c4acd9"/><g transform="translate(240 45)" stroke="#47375b" stroke-width="5"><path d="M70 25v120q0 38-42 38-32 0-32-25 0-28 42-28 12 0 22 5V25Z" fill="#9b7bc0"/><path d="M70 25l90-18v120q0 38-42 38-32 0-32-25 0-25 42-28 12 0 22 5" fill="#b79bd5"/><path d="M70 25l90-18" fill="none"/></g><g transform="translate(470 115)"><path d="M-35-30q-35-8-35 30v45q0 18 20 18h20M35-30q35-8 35 30v45q0 18-20 18H35" fill="none" stroke="#47375b" stroke-width="12" stroke-linecap="round"/><rect x="-42" y="-28" width="84" height="95" rx="20" fill="#d7c5e9" stroke="#47375b" stroke-width="5"/><circle cx="-18" cy="15" r="6" fill="#47375b"/><circle cx="18" cy="15" r="6" fill="#47375b"/></g><path d="M115 55q-20-25 0-42 20 17 0 42m30 30q-20-25 0-42 20 17 0 42" fill="#f5c9db" stroke="#47375b" stroke-width="3"/></svg>`,
+dog:`<svg viewBox="0 0 700 245" xmlns="http://www.w3.org/2000/svg"><rect width="700" height="245" fill="#f4e8d4"/><path d="M0 185q150-35 300 0t400 0v60H0Z" fill="#a8c58e"/><g transform="translate(350 115)" stroke="#4b4034" stroke-width="5"><ellipse cx="0" cy="45" rx="75" ry="48" fill="#f1d4a4"/><circle cx="-20" cy="-10" r="53" fill="#f1d4a4"/><path d="M-60-42q-42-30-45 24 4 32 37 28M20-48q48-30 50 25-5 30-38 26" fill="#b77a50"/><circle cx="-38" cy="-15" r="6" fill="#4b4034"/><circle cx="0" cy="-15" r="6" fill="#4b4034"/><ellipse cx="-18" cy="5" rx="11" ry="8" fill="#4b4034"/><path d="M-18 14q15 18 30 0" fill="none" stroke-linecap="round"/><path d="M-45 84v15m75-15v15" stroke-linecap="round"/><path d="M60 45q40-5 35-40" fill="none" stroke-linecap="round"/></g><g fill="#f0b8c5" stroke="#4b4034" stroke-width="2"><circle cx="125" cy="80" r="10"/><circle cx="143" cy="80" r="10"/><circle cx="134" cy="96" r="10"/><circle cx="116" cy="96" r="10"/><circle cx="134" cy="88" r="8"/></g><path d="M535 72l9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3Z" fill="#f2c66d" stroke="#4b4034" stroke-width="3"/></svg>`
+};
+const worlds=[
+{bg:'#dcebd1',paper:'#fbfaef',ink:'#294a35',soft:'#e8f0d9',name:'WORLD 01 · NATURE',slides:[
+['THE LITTLE WILD','A tiny adventure for Lincyyyyyyy','Somewhere beyond the trees, there is a little world waiting to be explored. Grab an imaginary backpack. The first mission is yours.','forest','Begin the adventure →'],
+['FOLLOW THE FIREFLIES','The forest has a secret','The path splits in three. The fireflies seem to be pointing somewhere. Which way should the explorer go?','forest','Choose a path'],
+['WHO LEFT THESE TRACKS?','A tiny nature detective mission','There are paw prints, little feathers, and a suspiciously round acorn. Match the clues and see what animal might have visited.','forest','Check the clues'],
+['THE HIDDEN CLEARING','One last discovery before sunset','You found a quiet clearing with warm sunlight and flowers everywhere. Not every good day needs a big plan. Sometimes being outside is already enough.','forest','Open the little note'],
+['A NOTE UNDER THE OAK TREE','Lincyyyyyyy, a little reminder','I hope you always make room for the things that make you feel alive. Keep exploring, keep being curious, and never feel like you have to rush through everything. And hey, if a day ever feels a little too heavy, you do not have to figure everything out alone. I am here if you need someone to listen. ♡','forest','Next world →']]},
+{bg:'#e9dfd2',paper:'#fff8ee',ink:'#47372d',soft:'#f0dfca',name:'WORLD 02 · SKATE PARK',slides:[
+['AFTER SCHOOL, WE SKATE','Welcome to the concrete playground','The sun is out, the playlist is on, and the skatepark is practically calling. Lincyyyyyyy, your next little world is all yours.','skate','Drop in →'],
+['PICK YOUR BOARD','Every good ride starts somewhere','Choose the board that matches the day. No pressure, just vibes and a little imagination.','skate','Choose a deck'],
+['THE TRICKY LINE','Can you plan the route?','Three ramps, one rail, and a very dramatic cone. Pick a route through the park. Your mission is to make it to the other side.','skate','Choose your route'],
+['STICKER YOUR SETUP','Make it yours','A skateboard is more fun when it has a bit of personality. Pick a sticker for the imaginary setup.','skate','Add a sticker'],
+['A LITTLE PARKSIDE NOTE','Lincyyyyyyy, keep your own pace','I hope you never lose that playful side of you. Keep trying things, learning as you go, and enjoying the little wins. You do not have to be the best at everything to have something worth being proud of. Just keep showing up as yourself. That is already pretty cool. ♡','skate','Next world →']]},
+{bg:'#d8e9e8',paper:'#f5fbf8',ink:'#25474a',soft:'#dcefed',name:'WORLD 03 · GADGET LAB',slides:[
+['WELCOME TO THE LAB','Caution: ideas everywhere','Tools on the desk, wires in a box, and one tiny robot that definitely needs help. Lincyyyyyyy, time to switch on that curious brain.','robot','Enter the lab →'],
+['ROBOT REBOOT','The little bot has gone offline','The robot needs its power, memory, and processor checked. Pick the part that helps it think.','robot','Run diagnostics'],
+['CIRCUIT PUZZLE','Connect the right pieces','A little logic challenge: find the missing piece in the circuit sequence. Every good inventor starts by being curious.','robot','Solve the circuit'],
+['FUTURE ENGINEER MODE','A new chapter is getting closer','Engineering is full of questions, experiments, and moments when something finally clicks. The future is not a test you need to pass today. It is a path you get to build, one step at a time.','robot','Read your note'],
+['A NOTE FROM THE WORKBENCH','Lincyyyyyyy, you have got this','I hope next year brings you exciting things to learn and people who encourage your ideas. Even when a project gets frustrating or a plan needs a second try, please remember that progress is still progress. Your curiosity is a good thing. Keep asking questions and making things. I will be cheering you on from the sidelines. ♡','robot','Next world →']]},
+{bg:'#e8dff0',paper:'#fbf7ff',ink:'#47375b',soft:'#eee5f7',name:'WORLD 04 · MUSIC ROOM',slides:[
+['TURN THE MUSIC UP','A room full of little sounds','Guitars, keys, strings, beats, and a playlist that somehow fits every mood. Welcome to the music room, Lincyyyyyyy.','music','Enter the room →'],
+['NAME THAT INSTRUMENT','A tiny music quiz','A band is getting ready, but one instrument is missing. Pick the instrument that usually has six strings.','music','Make a guess'],
+['BUILD A MINI PLAYLIST','Set the mood','Choose the soundtrack for a slow afternoon. There is no wrong answer when it sounds good to you.','music','Pick a mood'],
+['DAISY’S BACKSTAGE PASS','Special guest: Daisy','Daisy has wandered into the music room and claimed the comfiest spot. She has absolutely no idea what a soundcheck is, but she is part of the show now.','dog','Give Daisy a treat'],
+['ONE LAST THING, LINCYYYYYYY','A little letter before you go','Lincyyyyyyy, I hope life keeps giving you reasons to be excited: new songs to learn, places to explore, things to build, good food to try, and plenty of time with Daisy. Keep taking care of yourself, too. You deserve kindness on ordinary days, not just on the days when everything goes right. Thank you for sharing little pieces of your world. I hope this tiny adventure made you smile. ♡','dog','Finish the adventure ✦']]}
+];
+let index=0;
+const all=worlds.flatMap((w,wi)=>w.slides.map((s,si)=>({...s,wi,si})));
+function options(arr){return `<div class="choices">${arr.map((x,i)=>`<button class="choice" onclick="pick(this,${i})">${x}</button>`).join('')}</div>`}
+function render(){
+ const s=all[index],w=worlds[s.wi],main=document.getElementById('screen');
+ document.body.style.background=w.bg;const app=document.getElementById('app');app.style.background=w.paper;app.style.color=w.ink;app.style.setProperty('--ink',w.ink);
+ document.getElementById('counter').textContent=String(index+1).padStart(2,'0')+' / 20';document.getElementById('world').textContent=w.name;
+ let extra='';
+ if(s.wi===0&&s.si===1)extra=options(['Follow the glowing mushrooms 🍄','Walk beside the river 💧','Look for the tiny bridge 🌉']);
+ if(s.wi===0&&s.si===2)extra=options(['Paw prints 🐾','Feathers 🪶','Acorn trail 🌰']);
+ if(s.wi===1&&s.si===1)extra=options(['Classic green deck','Sunset orange deck','Checkerboard deck']);
+ if(s.wi===1&&s.si===2)extra=options(['Ramp → rail → finish','Rail → ramp → finish','Take the mellow route']);
+ if(s.wi===1&&s.si===3)extra=options(['Lightning bolt ⚡','Little flower 🌼','Smiley face :)']);
+ if(s.wi===2&&s.si===1)extra=options(['CPU','Keyboard','Monitor']);
+ if(s.wi===2&&s.si===2)extra=options(['Battery 🔋','Resistor 🟠','Loose shoelace']);
+ if(s.wi===3&&s.si===1)extra=options(['Guitar 🎸','Flute 🪈','Drums 🥁']);
+ if(s.wi===3&&s.si===2)extra=options(['Chill afternoon','Road trip','Instrument practice']);
+ if(s.wi===3&&s.si===3)extra=options(['Give Daisy a biscuit 🦴','Give Daisy a belly rub 🌼','Tell Daisy she is the star ⭐']);
+ let note=s.si===4;
+ main.innerHTML=`<div class="kicker">${w.name}　✳　${String(s.si+1).padStart(2,'0')} / 05</div><h1>${s[0]}</h1><p>${s[1]}</p><div class="scene" style="--scene:${w.soft}">${art[s[3]]}</div>${note?`<div class="note"><strong>${s[0]}</strong>${s[2]}</div>`:`<p>${s[2]}</p>`}${extra}<div id="feedback"></div><div class="actions"><button onclick="next()">${s[4]}</button>${index>0?'<button class="secondary" onclick="prev()">← BACK</button>':''}</div>`;
+}
+function pick(el,n){document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');let f=document.getElementById('feedback'),s=all[index];if(s.wi===2&&s.si===1)f.textContent=n===0?'Correct! The CPU handles the computer’s main processing. ⚡':'Good try! Think of the Central Processing Unit.';else if(s.wi===3&&s.si===1)f.textContent=n===0?'That is it! A guitar usually has six strings. 🎸':'Nice guess! Think of the instrument with strings.';else f.textContent='Good choice, Lincyyyyyyy! ✨'}
+function next(){if(index<19){index++;render()}else{document.getElementById('screen').innerHTML=`<div class="kicker">QUEST COMPLETE · 20 / 20</div><h1>YOU FOUND ALL THE LITTLE WORLDS!</h1><div class="scene" style="--scene:#e7e1ef">${art.dog}</div><p>Lincyyyyyyy, thanks for exploring. Keep the good parts of you close, and take the next adventure at your own pace.</p><button onclick="index=0;render()">PLAY AGAIN ↻</button>`}}
+function prev(){if(index>0){index--;render()}}
+render();
+</script></body></html>
